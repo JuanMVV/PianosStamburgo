@@ -1,0 +1,29 @@
+﻿@using AccesoDatos
+@model Producto
+
+@{
+    ViewBag.Title = "Producto - ";
+}
+@section css {
+    <link href="@Url.Content("~/Content/producto.css")" rel="stylesheet" />
+}
+
+@{
+    var src = "../Content/themes/base/images/producto" + @Model.id_producto + ".jpg";
+}
+
+<section id="descripcion">
+    <h2> @Model.titulo </h2>
+    <section id="side">
+        
+        <div class="datos">
+            <section class="desc"> @Model.descripcion </section>
+            <section class="precio"> <h2>$@Model.precio </h2></section>
+        </div>
+        <img src=@src />
+    </section>
+    <div class="botones">
+        <a href="@Url.Action("Comprar", new { id_producto = @Model.id_producto })">Comprar</a>
+        <a href="@Url.Action("Venta")">Volver</a>
+    </div>
+</section>

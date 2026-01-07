@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html>
+
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title Pianos Stamburgo</title>
+    @Styles.Render("~/Content/css")
+    @RenderSection("css", false)
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+
+<body>
+    <header id="top">
+        <img id="logo" src="~/Content/themes/base/images/logo.png" />
+        <section id="usuario">
+            @if (Session["login"] == null)
+            {
+                <h1>@Html.ActionLink("INICIE SESION", "Ingresar") o @Html.ActionLink("REGISTRESE", "Registrar")</h1>
+            }
+            else
+            {
+                var usuario = Session["login"] as AccesoDatos.Models.LoginUsuario;
+                <h1>BIENVENIDO @usuario.nombreUsuario!</h1>
+                <ul id="opciones">
+                    <li>@Html.ActionLink("Perfil", "Perfil")</li>
+                    <li>@Html.ActionLink("Carrito", "Carrito")</li>
+                    <li id="salir">@Html.ActionLink("Salir", "Logout")</li>
+                </ul>
+            }
+        </section>
+        <section id="espacio">
+            <nav id="navegador">
+                <ul>
+                    
+                    <li>
+                        @Html.ActionLink("HOME", "Index")
+                    </li>
+                    <li>
+                        @Html.ActionLink("VENTA", "Venta")
+                    </li>
+                    <li>
+                        @Html.ActionLink("USUARIO", "Usuario")
+                    </li>
+                    <li>
+                        @Html.ActionLink("CONTACTO", "Contacto")
+                    </li>
+                </ul>
+            </nav>
+        </section>
+    </header>
+    <section id="principal">
+            @RenderBody()
+    </section>
+    @Scripts.Render("~/bundles/jquery")
+    @RenderSection("scripts", required: false)
+</body>
+
+</html>

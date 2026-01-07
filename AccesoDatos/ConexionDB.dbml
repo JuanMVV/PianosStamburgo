@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="PianosStamburgo" Class="ConexionDBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=pianosStamburgo;Integrated Security=True" SettingsObjectName="AccesoDatos.Properties.Settings" SettingsPropertyName="PianosStamburgoConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Barrio" Member="Barrio">
+    <Type Name="Barrio">
+      <Column Name="id_barrio" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="barrio" Member="barrio1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="Barrio_Usuario" Member="Usuario" ThisKey="id_barrio" OtherKey="id_barrio" Type="Usuario" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Detalle_pedido" Member="Detalle_pedido">
+    <Type Name="Detalle_pedido">
+      <Column Name="id_detalle" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_pedido" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="id_producto" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Pedido_Detalle_pedido" Member="Pedido" ThisKey="id_pedido" OtherKey="id_pedido" Type="Pedido" IsForeignKey="true" />
+      <Association Name="Producto_Detalle_pedido" Member="Producto" ThisKey="id_producto" OtherKey="id_producto" Type="Producto" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Pedido" Member="Pedido">
+    <Type Name="Pedido">
+      <Column Name="id_pedido" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_usuario" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Pedido_Detalle_pedido" Member="Detalle_pedido" ThisKey="id_pedido" OtherKey="id_pedido" Type="Detalle_pedido" />
+      <Association Name="Usuario_Pedido" Member="Usuario" ThisKey="id_usuario" OtherKey="id_usuario" Type="Usuario" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Producto" Member="Producto">
+    <Type Name="Producto">
+      <Column Name="id_producto" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="titulo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="descripcion" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="precio" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Association Name="Producto_Detalle_pedido" Member="Detalle_pedido" ThisKey="id_producto" OtherKey="id_producto" Type="Detalle_pedido" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Usuario" Member="Usuario">
+    <Type Name="Usuario">
+      <Column Name="id_usuario" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="apellido" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="calle" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="numero" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="id_barrio" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="telefono" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nombreUsuario" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="password" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="Usuario_Pedido" Member="Pedido" ThisKey="id_usuario" OtherKey="id_usuario" Type="Pedido" />
+      <Association Name="Barrio_Usuario" Member="Barrio" ThisKey="id_barrio" OtherKey="id_barrio" Type="Barrio" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

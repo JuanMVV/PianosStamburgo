@@ -1,0 +1,48 @@
+﻿
+p{
+    color: #ff0000;
+}
+
+h2{
+    
+    margin: 5% 10%;
+}
+
+#contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 5% 10%;
+}
+
+.bloque {
+    padding: 20px;
+    background-color: #033649;
+    color: #fff;
+    transition: background-color 0.75s;    
+}
+
+.bloque h2 {
+    color: #fff;
+}
+
+
+.bloque:hover{
+    background-color: #036564 ;
+}
+
+.bloque div{
+    margin: 8%;
+}
+
+input, select{
+    float: right;
+    margin-left: 20px;
+}
+select{
+    width: 136px;
+}
+
+.boton{
+    margin-right:20px;
+}

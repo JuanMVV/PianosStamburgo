@@ -1,0 +1,29 @@
+﻿
+
+/*codigo de index*/
+#carousel {
+    overflow: hidden;
+}
+
+    #carousel ul {
+        width: 5000px;
+        padding: 0;
+        margin: 0;
+    }
+
+        #carousel ul li {
+            width: 480px;
+            text-align: center;
+            height: 280px;
+            list-style: none;
+            float: left;
+        }
+
+#descripcion {
+    font-size: 24px;
+    margin: 5% 10%;
+}
+
+#resaltar {
+    color: #036564;
+}

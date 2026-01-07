@@ -1,0 +1,43 @@
+﻿@using AccesoDatos.Model
+@model AccesoDatos.Usuario
+@{
+    ViewBag.Title = "Registrar - ";
+}
+
+@section css {
+    <link href="@Url.Content("~/Content/forms.css")" rel="stylesheet" />
+}
+
+<h2>Registrar</h2>
+<section id="contenedor">
+    <section id="reg" class="bloque">
+        @using (Html.BeginForm())
+        {
+            var listaBarrios = ViewBag.listaBarrios as IEnumerable<AccesoDatos.Barrio>;
+            <div>Usuario: @Html.TextBoxFor(m => m.nombreUsuario)</div>            
+            <div>@Html.ValidationMessageFor(model => model.nombreUsuario)</div>
+
+            <div>Contraseña: @Html.PasswordFor(m => m.password)</div>            
+            <div>@Html.ValidationMessageFor(model => model.password)</div>
+
+            <div>Nombre: @Html.TextBoxFor(m => m.nombre)</div>
+            
+            <div>Apellido: @Html.TextBoxFor(m => m.apellido)</div>
+           
+            <div>Telefono: @Html.TextBoxFor(m => m.telefono)</div>            
+            <div>@Html.ValidationMessageFor(model => model.telefono)</div>
+
+            <div>Barrio: @Html.DropDownListFor(m => m.id_barrio, new SelectList(listaBarrios, "id_barrio", "barrio1"))</div>
+            
+            <div>Domicilio: @Html.TextBoxFor(m => m.calle)</div>
+           
+            <div>Numero: @Html.TextBoxFor(m => m.numero)</div>            
+            <div>@Html.ValidationMessageFor(model => model.numero)</div>
+
+            <div>E.mail: @Html.TextBoxFor(m => m.email)</div>
+            <div>@Html.ValidationMessageFor(model => model.email)</div>
+
+            <input class="boton" type="submit" value="Registrar" />
+        }
+    </section>
+</section>

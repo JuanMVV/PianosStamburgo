@@ -1,0 +1,44 @@
+﻿@using AccesoDatos
+@model IEnumerable<Producto>
+
+@{
+    ViewBag.Title = "Venta - ";
+}
+
+@section css {
+    <link href="@Url.Content("~/Content/venta.css")" rel="stylesheet" />
+}
+
+@section scripts{
+    <script type="text/javascript" src="~/Scripts/venta.js"></script>
+}
+
+<section id="descripcion">
+    <h2>Venta</h2>
+</section>
+
+<section id="barra">
+    <section id="space">
+    </section>
+    <h1>Producto:</h1>
+    <h1 >Precio:</h1>
+    <h1> Comprar: </h1>
+</section>
+
+@foreach (var producto in Model)
+{
+    var src = "../Content/themes/base/images/producto" + @producto.id_producto + ".jpg";
+    
+    <section class="producto">
+        @Html.Hidden(producto.id_producto.ToString(), "hidden")
+        <section id="foto">
+            <img src=@src />
+        </section>
+        <h1 id="titulo">@producto.titulo</h1>
+        <h2 id="precio">$@producto.precio</h2>
+        <a href="@Url.Action("Comprar", new { id_producto = producto.id_producto })">
+            <img id="carrito" src="~/Content/themes/base/images/cart.png" />
+        </a>
+    </section>
+}
+

@@ -1,0 +1,34 @@
+﻿@using AccesoDatos.Model
+@model Usuario
+@{
+    ViewBag.Title = "Perfil - ";
+}
+
+@section css {
+    <link href="@Url.Content("~/Content/forms.css")" rel="stylesheet" />
+}
+
+
+<h2>Actualizar Datos</h2>
+<section id="contenedor">
+    <section id="reg" class="bloque">
+        @using (Html.BeginForm())
+        {
+            @Html.HiddenFor(m => m.id_usuario)
+            var listaBarrios = ViewBag.listaBarrios as IEnumerable<AccesoDatos.Model.Barrio>;
+            <div>Usuario: @Html.TextBoxFor(m => m.nombreUsuario)</div>
+            <div>Contraseña: @Html.PasswordFor(m => m.password)</div>
+            <div>Nombre: @Html.TextBoxFor(m => m.nombre)</div>
+            <div>Apellido: @Html.TextBoxFor(m => m.apellido)</div>
+            <div>Telefono: @Html.TextBoxFor(m => m.telefono)</div>
+            <div>Barrio: @Html.DropDownListFor(m => m.id_barrio, new SelectList(listaBarrios, "id_barrio", "barrio"))</div>
+            <div>Domicilio: @Html.TextBoxFor(m => m.calle)</div>
+            <div>Numero: @Html.TextBoxFor(m => m.numero)</div>
+            <div>E.mail: @Html.TextBoxFor(m => m.email)</div>
+
+            <input class="boton" type="submit" value="Actualizar" />
+        }
+
+
+    </section>
+</section>

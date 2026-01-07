@@ -1,0 +1,39 @@
+﻿#descripcion {
+    margin: 5% 10%;
+}
+
+
+#side img{
+    max-width: 50%;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+}
+
+
+.datos{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#side{
+    display: flex;
+    justify-content: space-between
+}
+
+.botones{
+    padding-top: 5%;
+}
+
+.botones a{
+    font-weight: bold;
+    padding: 10px 30px;
+    color: #fff;
+    background-color:#033649;    
+    transition: background-color 0.75s, color 0.75s;
+}
+    .botones a:hover {
+        background-color: #036564;
+        color: #E8DDCB;
+    }

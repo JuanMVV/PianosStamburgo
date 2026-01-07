@@ -1,0 +1,30 @@
+﻿@using AccesoDatos.Model
+@model  Tuple<Usuario, AccesoDatos.Models.LoginUsuario>
+
+
+
+@{
+    ViewBag.Title = "Usuario - ";
+}
+
+@section css {
+    <link href="@Url.Content("~/Content/usuario.css")" rel="stylesheet" />
+}
+
+@section scripts{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/usuario.js")"></script>
+}
+<section id="contenedor">
+
+    <section id="ingresar">
+        <a href="@Url.Action("Ingresar")">
+            <h2>Ingresar</h2>
+        </a>
+    </section>
+
+    <section id="registrar">
+        <a href="@Url.Action("Registrar")">
+            <h2>Registrarse</h2>
+        </a>
+    </section>
+</section>

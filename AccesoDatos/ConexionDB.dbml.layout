@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="ConexionDB">
+  <DataContextMoniker Name="/ConexionDBDataContext" />
+  <nestedChildShapes>
+    <classShape Id="d3fd82dc-7bd7-4522-83ed-196eb87e8967" absoluteBounds="3.25, 0.625, 2, 1.1939925130208333">
+      <DataClassMoniker Name="/ConexionDBDataContext/Barrio" />
+      <nestedChildShapes>
+        <elementListCompartment Id="80d3113f-49aa-4d5a-8e52-ecac2b9cad11" absoluteBounds="3.265, 1.085, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="13506789-6a3b-4572-8c2e-606fe08074d6" absoluteBounds="1, 3.125, 2, 1.3862939453125">
+      <DataClassMoniker Name="/ConexionDBDataContext/Detalle_pedido" />
+      <nestedChildShapes>
+        <elementListCompartment Id="178d07dc-33d4-4691-b7b7-a3aa8366da6e" absoluteBounds="1.0150000000000001, 3.585, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0bcc5843-7355-49c2-9bac-205cd352fb10" absoluteBounds="3.875, 5.25, 2, 1.3862939453125">
+      <DataClassMoniker Name="/ConexionDBDataContext/Pedido" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3b6b228e-c785-4b5c-b26b-5ec33aa37bcb" absoluteBounds="3.8899999999999997, 5.71, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.875 : 5.25); (4.875 : 3.81814697265625); (3 : 3.81814697265625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ConexionDBDataContext/Pedido/Pedido_Detalle_pedido" />
+      <nodes>
+        <classShapeMoniker Id="0bcc5843-7355-49c2-9bac-205cd352fb10" />
+        <classShapeMoniker Id="13506789-6a3b-4572-8c2e-606fe08074d6" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="87908be0-c5cb-41e7-b7c5-b9097a28d7b9" absoluteBounds="0.75, 0.5, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ConexionDBDataContext/Producto" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5a4274d4-d2e1-4b36-8b11-a4c3668b3499" absoluteBounds="0.76499999999999968, 0.96, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(1.875 : 2.07859537760417); (1.875 : 3.125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ConexionDBDataContext/Producto/Producto_Detalle_pedido" />
+      <nodes>
+        <classShapeMoniker Id="87908be0-c5cb-41e7-b7c5-b9097a28d7b9" />
+        <classShapeMoniker Id="13506789-6a3b-4572-8c2e-606fe08074d6" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="4784995c-10c0-4d6e-81e4-783e25f12520" absoluteBounds="5.875, 2, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/ConexionDBDataContext/Usuario" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6e941869-c4c5-47e4-bf4b-2d53c20ba38b" absoluteBounds="5.89, 2.46, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(6.8750005 : 4.73240397135417); (6.8750005 : 5.94314697265625); (5.875 : 5.94314697265625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/ConexionDBDataContext/Usuario/Usuario_Pedido" />
+      <nodes>
+        <classShapeMoniker Id="4784995c-10c0-4d6e-81e4-783e25f12520" />
+        <classShapeMoniker Id="0bcc5843-7355-49c2-9bac-205cd352fb10" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.25 : 1.81899251302083); (5.875 : 2)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/ConexionDBDataContext/Barrio/Barrio_Usuario" />
+      <nodes>
+        <classShapeMoniker Id="d3fd82dc-7bd7-4522-83ed-196eb87e8967" />
+        <classShapeMoniker Id="4784995c-10c0-4d6e-81e4-783e25f12520" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

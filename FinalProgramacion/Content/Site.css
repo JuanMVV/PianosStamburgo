@@ -1,0 +1,178 @@
+﻿body {
+    font-size: .85em;
+    font-family: "Helvetica LT Std", Helvetica;
+    
+    color: #232323;
+    margin:0;    
+    background-color:#031634 ;
+
+}
+
+header, footer, nav, section {
+    display: block;
+}
+
+
+/* Styles for basic forms
+-----------------------------------------------------------*/
+fieldset {
+    border: 1px solid #ddd;
+    padding: 0 1.4em 1.4em 1.4em;
+    margin: 0 0 1.5em 0;
+}
+
+legend {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+textarea {
+    min-height: 75px;
+}
+
+.editor-label {
+    margin: 1em 0 0 0;
+}
+
+.editor-field {
+    margin: 0.5em 0 0 0;
+}
+
+
+/* Styles for validation helpers
+-----------------------------------------------------------*/
+.field-validation-error {
+    color: #f00;
+}
+
+.field-validation-valid {
+    display: none;
+}
+
+.input-validation-error {
+    border: 1px solid #f00;
+    background-color: #fee;
+}
+
+.validation-summary-errors {
+    font-weight: bold;
+    color: #f00;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+
+
+a{
+    color:inherit;    
+    text-decoration: none;
+}
+
+li{
+    list-style: none; 
+}
+
+
+#top{
+    background-image: url("themes/base/images/piano.jpeg");
+    background-size: cover;
+    background-position: center center;
+}
+
+#logo{
+    max-height: 90%;
+    max-width: 15%;
+    display: inline;
+    margin: 15px;
+    margin-top: 10vh;
+    margin-bottom: 15vh;
+}
+
+#usuario{
+    margin-top: 10vh;
+    margin-bottom: 15vh;
+    background-color: #033649;
+    float: right;
+    margin-right: 15px;
+    padding: 30px;
+    color: #fff;
+}
+#usuario #opciones{
+    display: flex;
+    justify-content: space-around;
+    padding:0;
+}
+
+
+#espacio{
+    background-color: #033649;
+}
+
+#navegador{
+    font-weight: bold;
+    font-stretch: condensed;
+    padding: 5px;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top:0;
+    margin-bottom:0;
+    padding:0;
+    text-align:center;
+    
+}
+
+#navegador ul{
+    display: flex;
+    justify-content: space-around;  
+     
+    margin: 0;
+    padding:0;
+}
+
+#navegador li{
+    flex-grow: 1;
+    padding: 5px;    
+    color: #fff;
+    transition: background-color 0.75s, color 0.75s;
+}
+
+#navegador li:hover{
+    background-color: #036564;
+    color: #E8DDCB;
+}
+
+#navegador li a{
+    font-size: 24px;
+    padding: inherit;
+    display: block;
+}
+
+
+
+#principal{
+    font-weight: lighter;
+    background-color: #E8DDCB;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;    
+    overflow: auto;
+    margin-bottom: 200px;
+}
+
+h2{
+    
+    font-weight: bold;
+    font-stretch: condensed;
+    color: #033649;
+    font-size: 3em;
+}
+
+
+h1{
+    font-weight: bold;
+    font-stretch: condensed;
+
+}

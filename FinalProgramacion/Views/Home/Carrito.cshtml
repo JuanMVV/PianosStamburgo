@@ -1,0 +1,53 @@
+﻿@using AccesoDatos
+@model List<Producto>
+
+@{
+    ViewBag.Title = "Carrito - ";
+}
+@section css {
+    <link href="@Url.Content("~/Content/carrito.css")" rel="stylesheet" />
+}
+
+
+<section class="descripcion">
+    <h2>Carrito</h2>
+    @if (ViewData["Compra"] == "Si")
+    {
+    <h1>Su compra se registro con exito</h1>
+    }
+    
+</section>
+
+<section id="barra">
+    <section id="space"></section>
+    <h1>Producto:</h1>
+    <h1>Precio:</h1>
+    <h1>Comprar: </h1>
+</section>
+
+@if (Model != null && Model.Count !=0)
+{
+    foreach (var producto in Model)
+    {
+        var src = "../Content/themes/base/images/producto" + @producto.id_producto + ".jpg";
+        <section class="producto">
+            <section id="foto">
+                <img src=@src />
+            </section>
+            <h1 id="titulo">@producto.titulo</h1>
+            <h2 id="precio">$@producto.precio</h2>
+            <a href="@Url.Action("Remover", "Home", new { id_producto = producto.id_producto })"><img id="carrito" src="~/Content/themes/base/images/close_modal.png" /></a>
+        </section>
+
+
+    }
+    <section class="descripcion">
+        <a href="@Url.Action("CompraFinal")">Comprar</a>
+    </section>
+}
+else
+{
+    <section class="descripcion">
+        <h1>No hay Productos registrados</h1>
+    </section>
+}

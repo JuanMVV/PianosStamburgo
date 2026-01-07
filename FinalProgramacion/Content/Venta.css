@@ -1,0 +1,56 @@
+﻿#descripcion {
+    margin: 5% 10%;
+}
+
+#barra {
+    background-color: #036564;
+    margin: 1%;
+    padding: 1%;
+    padding-right: 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    color: #fff;
+}
+
+#barra h1{
+    margin: 0;
+}
+
+.producto {
+    background-color: #033649;
+    margin: 1%;
+    padding: 1%;
+    padding-right: 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.75s, color 0.75s;
+    
+}
+
+    .producto:hover {
+        color: #E8DDCB;
+        background-color: #036564;
+    }
+
+#foto {
+    width: 15vh;
+    height: 15vh;
+    overflow: hidden;
+}
+
+    #foto img {
+        height: inherit;
+    }
+
+#precio {
+    color: #E8DDCB;
+}
+
+.producto h2{
+    
+    font-size: 1.5em;
+}

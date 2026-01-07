@@ -1,0 +1,39 @@
+﻿@{
+    ViewBag.Title = "Contacto - ";
+}
+
+@section css {
+    <link href="@Url.Content("~/Content/contacto.css")" rel="stylesheet" />
+}
+
+
+   
+
+
+    <img src="~/Content/themes/base/images/contacto.jpg"/>
+
+<section id="descripcion">
+    <h2 id="titulo">Contacto</h2>
+    @*@if (Session["login"] == null)
+    {
+        <p><a>Registrese</a> o <a>Inicie Sesion</a> para mandar su consulta</p>
+
+
+    }
+    else
+    {
+        <textarea></textarea>
+        <input class="boton" type="submit" value="Actualizar" />
+    }*@
+
+    <h1> E-mail </h1>
+        pianostamburgo@hotmail.com
+    <h1>Tel / Cel:</h1>
+
+    <div>0351 - 4569147</div>
+
+    <div>0351 - 153147896</div>
+
+    <div>0351 - 152119807</div>
+   
+</section>

@@ -1,0 +1,37 @@
+﻿@using AccesoDatos.Models
+@model LoginUsuario
+
+@{
+    ViewBag.Title = "Ingresar - ";
+}
+
+@section css {
+    <link href="@Url.Content("~/Content/forms.css")" rel="stylesheet" />
+}
+
+
+<h2>Ingresar</h2>
+<section id="contenedor">
+    <section id="log" class="bloque">
+        @if (ViewData["Ingresar"] == "Error")
+        {
+            @: <p class="Error">Usuario o Contraseña Incorrectos</p>
+        }
+        @if (ViewData["Ingresar"] == "Registro")
+        {
+            @: <p class="Error">Se Registro con exito</p>
+        }
+
+        @using (Html.BeginForm())
+        {
+            <div>Usuario: @Html.TextBoxFor(m => m.nombreUsuario)</div>
+            <div>@Html.ValidationMessageFor(model => model.nombreUsuario)</div>
+
+            <div>Contraseña: @Html.PasswordFor(m => m.password)</div>
+            <div>@Html.ValidationMessageFor(model => model.password)</div>
+
+            <input class="boton" type="submit" value="Ingresar" />
+        }
+    </section>
+
+</section>

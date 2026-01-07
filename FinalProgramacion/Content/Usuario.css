@@ -1,0 +1,38 @@
+﻿#contenedor{
+    display:flex;
+    justify-content:space-around;
+
+}
+
+#contenedor section{
+    background-color: #033649;
+    transition: background-color 0.75s;
+    flex-grow:1;    
+    color: #fff;  
+    text-align: center;
+}
+
+#ingresar{
+    margin: 20px;
+    margin-right:10px;
+
+}
+
+#registrar{
+    margin: 20px;
+    margin-left:10px;
+}
+
+#contenedor section:hover{
+    background-color: #036564;
+
+}
+
+#contenedor a{
+    padding: 100px 100px;
+    display:block;
+}
+
+#contenedor section h2{
+    color: #fff;
+}
